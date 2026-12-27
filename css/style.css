@@ -1,0 +1,93 @@
+/* Couleurs du site */
+:root {
+    --fond: #f3f6f4;
+    --texte: #17251f;
+    --accent: #0b6b4b;
+    --ligne: #d3ddd7;
+}
+
+/* Base */
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: var(--fond);
+    color: var(--texte);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+}
+a { color: var(--accent); }
+h1, h2, h3 { line-height: 1.2; }
+h3 { margin: 0; }
+main { max-width: 1040px; margin: auto; padding: 40px 20px; min-height: 70vh; }
+section { margin-bottom: 40px; }
+
+/* Menu */
+.entete { background: var(--texte); }
+nav {
+    max-width: 1040px;
+    margin: auto;
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+}
+nav a { color: white; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+
+/* Accueil */
+.presentation { display: flex; align-items: center; gap: 48px; }
+.photo { width: 260px; height: 260px; border-radius: 50%; object-fit: cover; }
+.filiere { color: var(--accent); font-weight: bold; }
+.liens { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+
+/* Projets */
+.grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.carte {
+    background: white;
+    border: 1px solid var(--ligne);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+/* Parcours */
+.etape { border-top: 1px solid var(--ligne); padding: 16px 0; }
+.etape p { margin: 4px 0; }
+
+/* Formulaires */
+form { max-width: 560px; }
+label { display: block; margin-top: 12px; font-weight: bold; }
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #7c8c84;
+    border-radius: 6px;
+    font: inherit;
+}
+.bouton {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--accent);
+    color: white;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+.erreur { color: #a62b1f; margin: 4px 0; }
+.succes { background: #d8efe4; padding: 12px; border-radius: 6px; }
+
+/* Tableau de la page admin */
+table { width: 100%; border-collapse: collapse; background: white; }
+th, td { padding: 10px; text-align: left; border-bottom: 1px solid var(--ligne); }
+
+/* Pied de page */
+.pied { border-top: 1px solid var(--ligne); padding: 20px; text-align: center; }
+
+/* Téléphone */
+@media (max-width: 700px) {
+    .presentation { flex-direction: column-reverse; align-items: flex-start; gap: 16px; }
+    .photo { width: 180px; height: 180px; }
+    .grille { grid-template-columns: 1fr; }
+}
