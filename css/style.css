@@ -77,6 +77,7 @@ input, textarea, select {
 }
 .erreur { color: #a62b1f; margin: 4px 0; }
 .succes { background: #d8efe4; padding: 12px; border-radius: 6px; }
+.alerte { border: 1px solid #a62b1f; border-radius: 6px; padding: 12px 20px; }
 
 /* Tableau de la page admin */
 table { width: 100%; border-collapse: collapse; background: white; }

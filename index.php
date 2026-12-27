@@ -3,7 +3,9 @@ require_once "config/settings.php";
 require_once "config/connexion.php";
 require_once "includes/fonctions.php";
 
-$projets = getDerniersProjets($pdo);
+// Les 3 derniers projets
+$stmt = $pdo->query("SELECT * FROM projets ORDER BY date_realisation DESC LIMIT 3");
+$projets = $stmt->fetchAll();
 
 $titre = "Accueil";
 require "includes/header.php";

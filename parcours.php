@@ -23,7 +23,7 @@ require "includes/menu.php";
         <article class="etape">
             <h3><?= e($p["formation"]) ?></h3>
             <p><?= e($p["etablissement"]) ?>, <?= $p["annee_debut"] ?> - <?= $p["annee_fin"] ?? "en cours" ?></p>
-            <p><?= e($p["description"]) ?></p>
+            <p><?= e($p["description"] ?? "") ?></p>
         </article>
     <?php endforeach; ?>
 </section>
@@ -37,7 +37,7 @@ require "includes/menu.php";
         <article class="etape">
             <h3><?= e($s["sujet"]) ?></h3>
             <p><?= e($s["entreprise"]) ?>, du <?= formaterDate($s["date_debut"]) ?> au <?= formaterDate($s["date_fin"]) ?></p>
-            <p><?= e($s["description"]) ?></p>
+            <p><?= e($s["description"] ?? "") ?></p>
         </article>
     <?php endforeach; ?>
 </section>

@@ -5,7 +5,6 @@ require_once "includes/fonctions.php";
 
 $saisie = ["nom" => "", "email" => "", "sujet" => "", "message" => ""];
 $erreurs = [];
-$confirmation = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $saisie = [
@@ -25,8 +24,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             ":sujet" => $saisie["sujet"],
             ":message" => $saisie["message"],
         ]);
-        $confirmation = "Merci, votre message a bien été envoyé.";
-        $saisie = ["nom" => "", "email" => "", "sujet" => "", "message" => ""];
+        // Redirection : actualiser la page ne renvoie pas le message
+        header("Location: contact.php?envoye=1");
+        exit;
     }
 }
 
@@ -37,8 +37,8 @@ require "includes/menu.php";
 
 <h1>Contactez-moi</h1>
 
-<?php if ($confirmation !== ""): ?>
-    <p class="succes"><?= $confirmation ?></p>
+<?php if (isset($_GET["envoye"])): ?>
+    <p class="succes">Merci, votre message a bien été envoyé.</p>
 <?php endif; ?>
 
 <form action="contact.php" method="post" novalidate>

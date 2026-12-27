@@ -1,8 +1,8 @@
 <?php
 // Protège un texte avant de l'afficher (contre les attaques XSS)
-function e(?string $texte): string
+function e(string $texte): string
 {
-    return htmlspecialchars($texte ?? "");
+    return htmlspecialchars($texte);
 }
 
 // Lit un champ du formulaire et enlève les espaces autour
@@ -21,28 +21,6 @@ function formaterDate(string $date): string
 function getLibelleType(string $type): string
 {
     return $type === "classe" ? "Projet de classe" : "Projet individuel";
-}
-
-// Les 3 derniers projets
-function getDerniersProjets(PDO $pdo): array
-{
-    $stmt = $pdo->query("SELECT * FROM projets ORDER BY date_realisation DESC LIMIT 3");
-    return $stmt->fetchAll();
-}
-
-// Tous les projets
-function getProjets(PDO $pdo): array
-{
-    $stmt = $pdo->query("SELECT * FROM projets ORDER BY date_realisation DESC");
-    return $stmt->fetchAll();
-}
-
-// Les projets d'un seul type
-function getProjetsParType(PDO $pdo, string $type): array
-{
-    $stmt = $pdo->prepare("SELECT * FROM projets WHERE type = :type ORDER BY date_realisation DESC");
-    $stmt->execute([":type" => $type]);
-    return $stmt->fetchAll();
 }
 
 // Vérifie le formulaire de contact et renvoie les erreurs
@@ -75,8 +53,26 @@ function validerProjet(array $saisie): array
             $erreurs["vide"] = "Tous les champs sont obligatoires.";
         }
     }
+    if ($saisie["type"] !== "classe" && $saisie["type"] !== "individuel") {
+        $erreurs["type"] = "Le type n'est pas valide.";
+    }
     if (!empty($saisie["lien_github"]) && !filter_var($saisie["lien_github"], FILTER_VALIDATE_URL)) {
         $erreurs["lien_github"] = "Le lien GitHub n'est pas valide.";
     }
     return $erreurs;
+}
+
+// Message affiché dans admin.php après une action réussie
+function getMessage(string $code): string
+{
+    switch ($code) {
+        case "ajoute":
+            return "Projet ajouté.";
+        case "modifie":
+            return "Projet modifié.";
+        case "supprime":
+            return "Projet supprimé.";
+        default:
+            return "";
+    }
 }

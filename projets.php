@@ -6,10 +6,13 @@ require_once "includes/fonctions.php";
 $type = $_GET["type"] ?? "";
 
 if ($type === "classe" || $type === "individuel") {
-    $projets = getProjetsParType($pdo, $type);
+    // Un seul type : la valeur vient de l'URL, donc requête préparée
+    $stmt = $pdo->prepare("SELECT * FROM projets WHERE type = :type ORDER BY date_realisation DESC");
+    $stmt->execute([":type" => $type]);
 } else {
-    $projets = getProjets($pdo);
+    $stmt = $pdo->query("SELECT * FROM projets ORDER BY date_realisation DESC");
 }
+$projets = $stmt->fetchAll();
 
 $titre = "Projets";
 require "includes/header.php";
